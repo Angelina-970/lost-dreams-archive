@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Архив потерянных снов</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const cards = document.querySelectorAll(".dream-card");
+
+    const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+                entry.target.classList.add("show");
+            }
+        });
+    },{
+        threshold:0.2
+    });
+
+    cards.forEach(card=>observer.observe(card));
+
+// === Сценарий поиска ===
+const searchBtn = document.getElementById("search-btn");
+const resultSection = document.getElementById("result-section");
+const dreamInput = document.getElementById("dream-input");
+const resultId = document.getElementById("result-archive-id");
+const loadingOverlay = document.getElementById("loading-overlay");
+const loadingText = document.getElementById("loading-text");
+const loadingDot = document.getElementById("loading-dot");
+
+if (searchBtn && resultSection && loadingOverlay) {
+    searchBtn.addEventListener("click", () => {
+        const query = dreamInput.value.trim();
+
+        // Акт 1: "Архив ищет..."
+        loadingText.textContent = "Архив ищет...";
+        loadingText.style.opacity = 1;
+        loadingDot.classList.remove("settled");
+        loadingOverlay.classList.remove("hidden-result");
+
+        // Акт 2: кульминационная фраза
+        setTimeout(() => {
+            loadingText.style.opacity = 0;
+
+            setTimeout(() => {
+                loadingText.textContent = "Кажется, это воспоминание давно вас ждало";
+                loadingDot.classList.add("settled");
+                loadingText.style.opacity = 1;
+            }, 400);
+
+        }, 900);
+
+        // Акт 3: раскрытие результата
+        setTimeout(() => {
+            loadingOverlay.classList.add("hidden-result");
+
+            if (query.length > 0) {
+                resultId.textContent = `Запрос: «${query}»`;
+            } else {
+                resultId.textContent = "Запись №00119";
+            }
+
+            resultSection.classList.remove("hidden-result");
+            resultSection.classList.add("reveal");
+            resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        }, 1800 + 400 + 1300);
+    });
+}
+// === Кнопка в hero ===
+const heroBtn = document.getElementById("hero-btn");
+const transitionOverlay = document.getElementById("transition-overlay");
+const archiveSection = document.querySelector(".archive");
+
+if (heroBtn && transitionOverlay) {
+    heroBtn.addEventListener("click", () => {
+        // Показываем оверлей
+        transitionOverlay.classList.remove("hidden-result");
+
+        setTimeout(() => {
+            // Прячем оверлей
+            transitionOverlay.classList.add("hidden-result");
+
+            // Скроллим к архиву
+            if (archiveSection) {
+                archiveSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }, 2500);
+    });
+}
+});
+</script>
+
+
+</script>
+<body>
+
+<section class="hero">
+
+    <img class="hero-bg" src="assets/hero-bg.png" alt="">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container">
+
+        <header class="hero-header">
+
+            <img src="assets/logo.png" alt="Архив потерянных снов" class="logo">
+
+        </header>
+
+        <div class="hero-content">
+
+            <div class="hero-text">
+
+                <h1>
+                    Архив<br>
+                    потерянных<br>
+                    снов
+                </h1>
+
+                <p>
+                    Некоторые сны исчезают утром.<br>
+                    Самые важные продолжают ждать.
+                </p>
+
+               <button id="hero-btn">
+    Я готов вспомнить
+</button>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img src="assets/monolith.png" alt="Монолит">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="transition hidden-result" id="transition-overlay">
+    <div class="transition-content">
+        <span class="loading-dot" id="transition-dot"></span>
+        <h2>Архив открывается не сразу.</h2>
+        <p>Сначала осмотритесь.</p>
+        <div class="light-line"></div>
+    </div>
+</div>
+
+<section class="archive">
+
+    <div class="archive-header">
+        <h2>Некоторые сны всё ещё ожидают возвращения.</h2>
+
+        <p>
+            Архив хранит записи в том виде,
+            в котором они были найдены.
+        </p>
+    </div>
+
+    <div class="archive-table">
+
+        <div class="dream-card paper">
+            <span class="archive-id">Запись №00473</span>
+            <h3>Комната без дверей</h3>
+        </div>
+
+        <div class="dream-card glass">
+            <span class="archive-id">Каталог 07-А</span>
+            <h3>Город над облаками</h3>
+        </div>
+
+        <div class="dream-card opened">
+
+            <img src="assets/stairs-sea.jpg" alt="Лестница в море">
+
+            <div class="card-content">
+
+                <span class="archive-id">Запись №00119</span>
+
+                <h3>Лестница в море</h3>
+
+                <p>
+                    Иногда путь к воспоминанию начинается
+                    не с ответа, а с первого шага.
+                </p>
+
+                <div class="status">
+                    <span class="dot"></span>
+                    Ожидает встречи
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dream-card warm">
+            <span class="archive-id">Каталог 18-С</span>
+            <h3>Говорящий фонарь</h3>
+        </div>
+
+        <div class="dream-card folded">
+            <span class="archive-id">Запись №00287</span>
+            <h3>Письмо без адреса</h3>
+        </div>
+
+    </div>
+
+</section>
+<section class="search-section">
+
+    <div class="search-content">
+
+        <span class="search-label">
+            Поиск воспоминания
+        </span>
+
+        <h2>
+            Что осталось в памяти?
+        </h2>
+
+        <p>
+            Иногда достаточно одного слова, цвета
+            или ощущения, чтобы Архив начал искать.
+        </p>
+
+        <div class="search-box">
+
+            <button id="search-btn">
+    Вспомнить
+</button>
+
+            <input
+             id="dream-input"
+                type="text"
+                placeholder="Опишите всё, что не успело исчезнуть..."
+            >
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="loading-overlay hidden-result" id="loading-overlay">
+    <div class="loading-content">
+        <span class="loading-dot" id="loading-dot"></span>
+        <p id="loading-text">Архив ищет...</p>
+    </div>
+</div>
+
+<section class="result">
+
+    <section class="result hidden-result" id="result-section">
+    </section>
+
+    <div class="result-content">
+
+        <span class="result-label">
+            Найдена запись
+        </span>
+
+        <div class="memory-card">
+
+            <img src="assets/pier.jpg" alt="пирс в тумане">
+
+            <div class="memory-info">
+
+                <span class="archive-id" id="result-archive-id">
+                    Запись №00119
+                </span>
+
+                <h2>Берег, который ждал</h2>
+
+                <p>
+                    Ты не помнишь, как оказался здесь. 
+                    Только тёплый ветер, спокойное море и лестницу, 
+                    которая никуда не ведёт — или ведёт туда, куда словами не добраться. 
+                    Некоторые места остаются с нами даже тогда, когда мы забываем их название.
+                </p>
+
+                <div class="status">
+                    <span class="dot"></span>
+                    Воспоминание восстановлено
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="ending">
+
+    <img class="ending-bg" src="assets/ending-bg.png" alt="">
+    <img class="ending-monolith" src="assets/monolith.png" alt="Монолит">
+
+    <div class="ending-content">
+
+        <h2>
+            Возможно,<br>
+            ты забываешь меньше,<br>
+            чем думаешь.
+        </h2>
+
+        <p class="ending-text">
+            Если однажды тебе снова покажется,
+            что ты что-то забыл —
+        </p>
+
+        <p class="ending-last">
+            мы будем ждать.
+        </p>
+
+    </div>
+
+</section>
+<section class="worklog">
+    <details class="worklog-details">
+        <summary>Как это сделано</summary>
+
+        <div class="worklog-content">
+
+            <p class="worklog-meta">
+                Вариант: «Архив потерянных снов» ·
+                Стек: HTML / CSS / JS, VS Code ·
+                Публикация: GitHub Pages
+            </p>
+
+            <ul class="worklog-list">
+
+                <li>
+                    <strong>Идея и структура.</strong>
+                    Сценарий и структура блоков (hero → переход → архив → поиск → результат → финал)
+                    продуманы вручную, AI (Claude) помогал формулировать переходные фразы
+                    и держать единый тон текста.
+                </li>
+
+                <li>
+                    <strong>Вёрстка.</strong>
+                    HTML/CSS/JS написаны вручную в VS Code. Claude использовался как ассистент
+                    в диалоге: разбор багов, доработка адаптива, добавление сценарной логики поиска.
+                </li>
+
+                <li>
+                    <strong>Визуальные фоны.</strong>
+                    Фоновые изображения для экранов archive/search/result — генерация в Шедевруме 
+                    с последующей доработкой и сборкой элементов в Photoshop. Поверх наложены
+                    полупрозрачные градиенты, чтобы выдержать плавный переход «ночь → рассвет»
+                    и сохранить читаемость текста.
+                </li>
+
+                <li>
+                    <strong>Сценарный элемент.</strong>
+                    Кнопка «Вспомнить» запускает трёхактную анимацию: экран загрузки «Архив ищет...» →
+                    кульминационная фраза → плавное появление найденной записи с подстановкой
+                    текста запроса пользователя.
+                </li>
+
+                <li>
+                    <strong>Доработка руками.</strong>
+                    Исправлены баги вёрстки (некорректно вложенный media-query, ломавший мобильную раскладку),
+                    настроена адаптивность для всех экранов на 375px, подобраны контраст и text-shadow
+                    для читаемости текста на фоновых изображениях.
+                </li>
+
+                <li>
+                    <strong>Проверка.</strong>
+                    Тестировалось в DevTools на ширинах 375 / 768 / 1440px, проверена консоль на ошибки,
+                    пройден весь пользовательский сценарий от первого экрана до финала.
+                </li>
+
+                <li>
+                    <strong>Харнез.</strong>
+                    Итеративная доработка через диалог с Claude (Sonnet) в чате — без агентных
+                    инструментов, без MCP, каждое изменение проверялось вручную в браузере.
+                </li>
+
+            </ul>
+
+        </div>
+    </details>
+</section>
